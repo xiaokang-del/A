@@ -1,0 +1,13 @@
+['date', 'open', 'high', 'low', 'close', 'amount', 'volume', 'pct', 'ma5', 'vol_ma5', 'ma10', 'vol_ma10', 'ma20', 'vol_ma20', 'ma60', 'vol_ma60', 'amount_ma20', 'ma20_slope', 'vol_ratio', 'vol_ratio5', 'boll_mid', 'boll_up', 'boll_dn', 'atr14', 'dif', 'dea', 'macd', 'k', 'd', 'j', 'rsi14', 'dist_high20', 'dist_low20', 'high60', 'dist_high60', 'ma20_bias', 'upper_shadow', 'lower_shadow', 'gap', 'limit_price_up', 'limit_price_down', 'is_limit_up', 'is_limit_down', 'limit_up_streak', 'ex_right_flag', 'ex_right_blackout']
+          date  close    ma20
+1284  20261204   3.92  3.8560
+1285  20261207   3.98  3.8575
+1286  20261208   4.05  3.8635
+1287  20261209   3.96  3.8655
+1288  20261210   3.93  3.8695
+1289  20261211   3.93  3.8770
+1290  20261214   3.95  3.8850
+1291  20261215   3.95  3.8935
+dtype bool len 1292
+tail45 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+ratio42 0.30952380952380953 ratio45 0.28888888888888886

@@ -1,0 +1,39 @@
+D:\Project\github\code_deep\params\daily.py:61: FutureWarning: The default fill_method='pad' in Series.pct_change is deprecated and will be removed in a future version. Either fill in any non-leading NA values prior to calling pct_change or specify 'fill_method=None' to not fill NA values.
+  out["ma20_slope"] = out["ma20"].pct_change(5)
+D:\Project\github\code_deep\params\daily.py:61: FutureWarning: The default fill_method='pad' in Series.pct_change is deprecated and will be removed in a future version. Either fill in any non-leading NA values prior to calling pct_change or specify 'fill_method=None' to not fill NA values.
+  out["ma20_slope"] = out["ma20"].pct_change(5)
+D:\Project\github\code_deep\params\daily.py:61: FutureWarning: The default fill_method='pad' in Series.pct_change is deprecated and will be removed in a future version. Either fill in any non-leading NA values prior to calling pct_change or specify 'fill_method=None' to not fill NA values.
+  out["ma20_slope"] = out["ma20"].pct_change(5)
+D:\Project\github\code_deep\params\daily.py:61: FutureWarning: The default fill_method='pad' in Series.pct_change is deprecated and will be removed in a future version. Either fill in any non-leading NA values prior to calling pct_change or specify 'fill_method=None' to not fill NA values.
+  out["ma20_slope"] = out["ma20"].pct_change(5)
+D:\Project\github\code_deep\params\daily.py:61: FutureWarning: The default fill_method='pad' in Series.pct_change is deprecated and will be removed in a future version. Either fill in any non-leading NA values prior to calling pct_change or specify 'fill_method=None' to not fill NA values.
+  out["ma20_slope"] = out["ma20"].pct_change(5)
+==============================================================================
+MA20 筛选完成：命中 59 只，耗时 119.1s
+条件A（连续≥21天，latest）: 47 只
+条件B（近42日占比≥90%）: 23 只
+A、B 同时命中: 11 只；命中规则 MATCH_MODE='any'
+==============================================================================
+    股票代码    最新交易日   最新收盘价     20日均线  偏离均线(%)  最新连续站上天数  历史最长连续站上天数  近42日站上占比  条件A(连续≥21天)  条件B(占比≥90%)
+sh600887 20261215   34.86   33.5775    3.820        58          58    1.0000         True         True
+sh600025 20261215   11.75   11.5690    1.565        53          53    1.0000         True         True
+sz002032 20261215   57.91   51.1970   13.112        52          52    1.0000         True         True
+sh600519 20261215 1525.00 1491.0180    2.279        47          47    1.0000         True         True
+sz000895 20261215   27.66   26.3315    5.045        45          45    1.0000         True         True
+sz002690 20261215   19.64   18.1025    8.493        38          54    0.9048         True         True
+sh600901 20261215    8.06    7.9080    1.922        37          42    0.9762         True         True
+sh600809 20261215  150.48  140.6670    6.976        34          34    0.8810         True        False
+sh600499 20261215   13.43   12.6835    5.886        34          37    0.8095         True        False
+sz002948 20261215    6.78    6.6370    2.155        34          48    0.8095         True        False
+sz002946 20261215   19.10   18.2700    4.543        33          49    0.9286         True         True
+sh603233 20261215   23.96   21.8270    9.772        33          44    0.8810         True        False
+sh600754 20261215   23.22   21.7965    6.531        33          35    0.8333         True        False
+sh688169 20261215  174.78  148.6060   17.613        33          40    0.8333         True        False
+sz301606 20261215   67.00   63.9695    4.737        33          36    0.8333         True        False
+sz000400 20261215   27.11   26.2360    3.331        32          46    0.9762         True         True
+sz001201 20261215   20.05   18.3450    9.294        32          43    0.8333         True        False
+sh600398 20261215    7.17    6.6115    8.447        32          42    0.8095         True        False
+sz002884 20261215   17.40   16.9030    2.940        31          42    0.7619         True        False
+sh605599 20261215   17.82   15.6315   14.001        31          48    0.7381         True        False
+已写出：outputs\screen_ma.csv
+已写出：outputs\screen_ma.xlsx

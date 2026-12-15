@@ -176,7 +176,7 @@ def attach_indicators(df: pd.DataFrame) -> pd.DataFrame:
 class BarModel(QAbstractTableModel):
     """以 DataFrame 为后端，供 QTableView 使用。"""
 
-    HEADERS = ["日期", "开", "高", "低", "收", "涨跌%", "量(万手)", "额(亿)",
+    HEADERS = ["日期", "开", "高", "低", "收", "涨跌%", "量(万股)", "额(亿)",
                "MA5", "MA20", "DIF", "DEA", "MACD", "K", "D", "J"]
     KEYS = ["date", "open", "high", "low", "close", "pct", "volume", "amount",
             "ma5", "ma20", "dif", "dea", "macd", "k", "d", "j"]
@@ -184,6 +184,14 @@ class BarModel(QAbstractTableModel):
     def __init__(self, parent=None):
         super().__init__(parent)
         self._df = pd.DataFrame(columns=self.KEYS)
+        self._headers = list(self.HEADERS)      # 第 6 列会按标的是个股/指数变化
+
+    def set_volume_unit(self, unit: str):
+        """个股成交量按「股」存，指数按「手」存，表头随标的切换。"""
+        text = f"量(万{unit})"
+        if self._headers[6] != text:
+            self._headers[6] = text
+            self.headerDataChanged.emit(Qt.Horizontal, 6, 6)
 
     def set_df(self, df: pd.DataFrame):
         self.beginResetModel()
@@ -199,7 +207,7 @@ class BarModel(QAbstractTableModel):
 
     def headerData(self, section, orientation, role=Qt.DisplayRole):
         if role == Qt.DisplayRole and orientation == Qt.Horizontal:
-            return self.HEADERS[section]
+            return self._headers[section]
         return None
 
     def data(self, index, role=Qt.DisplayRole):
@@ -312,7 +320,8 @@ class ChartCanvas(FigureCanvas):
         self._hline = self.ax_price.axhline(0, color=CROSS, lw=0.7, ls="--",
                                             visible=False, zorder=10)
 
-    def plot(self, df: pd.DataFrame, title: str, cmp: dict | None = None):
+    def plot(self, df: pd.DataFrame, title: str, cmp: dict | None = None,
+             vol_unit: str = "股"):
         with_cmp = cmp is not None
         if with_cmp != self._has_cmp:
             self._build_layout(with_cmp)
@@ -362,7 +371,7 @@ class ChartCanvas(FigureCanvas):
                                          linewidths=0, alpha=0.75))
         ax.plot(x, d["vol_ma20"] / 1e4, color="#f5c542", lw=0.8)
         ax.set_ylim(0, float(max(vol.max(), (d["vol_ma20"] / 1e4).max())) * 1.12)
-        ax.set_ylabel("量(万手)", color=FG, fontsize=8)
+        ax.set_ylabel(f"量(万{vol_unit})", color=FG, fontsize=8)
 
         # ---- MACD ----
         ax = self.ax_macd
@@ -531,6 +540,7 @@ class MainWindow(QMainWindow):
         self._dataset_name = ""
         self._cur_path: Path | None = None
         self._last_cmp: dict | None = None
+        self._vol_unit = "股"
 
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.next_record)
@@ -829,6 +839,8 @@ class MainWindow(QMainWindow):
             return
         self._df = attach_indicators(raw)
         self._cur_path = path
+        self._vol_unit = "手" if is_index_stem(path.stem) else "股"
+        self.model.set_volume_unit(self._vol_unit)
         self._title = f"{path.stem}   {self._dataset_name}"
         self.code_label.setText(path.stem)
         self.progress.setText(f"{idx + 1} / {len(self._files)}")
@@ -872,7 +884,7 @@ class MainWindow(QMainWindow):
         view = self._df if not n else self._df.tail(n)
         cmp_data = self._build_comparison(view) if self.compare.isChecked() else None
         self._last_cmp = cmp_data
-        self.canvas.plot(view, self._title, cmp_data)
+        self.canvas.plot(view, self._title, cmp_data, self._vol_unit)
         if self._cur_path is not None:
             self._update_info(self._cur_path)
 
@@ -959,7 +971,7 @@ class MainWindow(QMainWindow):
         self.status.setText(
             f"{date}  开 {row.open:.2f}  高 {row.high:.2f}  低 {row.low:.2f}  "
             f"收 {row.close:.2f}  涨跌 {row.pct:+.2f}%  "
-            f"量 {row.volume / 1e4:.1f} 万手  额 {row.amount / 1e8:.2f} 亿   "
+            f"量 {row.volume / 1e4:.1f} 万{self._vol_unit}  额 {row.amount / 1e8:.2f} 亿   "
             f"MA5 {row.ma5:.2f}  MA20 {row.ma20:.2f}   "
             f"MACD {row.macd:+.3f}  K {row.k:.2f}  D {row.d:.2f}  J {row.j:.2f}"
         )

@@ -1,0 +1,3 @@
+{'date': '20261215', 'close': 3.95, 'ma20': 3.8935000000000004, 'dev_pct': 1.451, 'streak_latest': 100, 'streak_max': 100, 'ratio_42d': 0.3095, 'hit_A': True, 'hit_B': False}
+len 1273 max_run 100 rev_run 100
+rev head [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0]
